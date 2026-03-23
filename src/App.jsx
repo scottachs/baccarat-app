@@ -45,13 +45,14 @@ const MODULES=[
 ];
 
 function L1(){return <div>
-  <div style={styles.panel}><h3 style={{color:"#4ade80",fontSize:18,fontWeight:700,marginBottom:10}}>🎯 Only the LAST digit matters</h3><p style={{color:"#d1d5db",fontSize:14}}>If cards add to 15 the value is <strong style={{color:"#fff"}}>5</strong>. Highest: <strong style={{color:"#fff"}}>9</strong>.</p></div>
-  <div style={styles.panel}><h3 style={{color:"#60a5fa",fontSize:18,fontWeight:700,marginBottom:12}}>📋 Card Values</h3>
+  <div style={styles.panel}><h3 style={{color:"#22d3ee",fontSize:18,fontWeight:700,marginBottom:10}}>The Goal of Baccarat</h3><p style={{color:"#d1d5db",fontSize:14,lineHeight:1.6}}>Two hands are dealt each round: Player and Banker. The hand closest to a total of <strong style={{color:"#fff"}}>9</strong> wins. Guests bet on which hand will win, or if the result will be a Tie. As the dealer, your job is to deal the cards, apply the drawing rules, and handle payouts.</p></div>
+  <div style={styles.panel}><h3 style={{color:"#4ade80",fontSize:18,fontWeight:700,marginBottom:10}}>How Card Totals Work</h3><p style={{color:"#d1d5db",fontSize:14,lineHeight:1.6}}>Add up the card values and only the <strong style={{color:"#fff"}}>last digit</strong> counts. For example, 7 + 8 = 15, so the hand total is <strong style={{color:"#fff"}}>5</strong>. The highest possible total is 9.</p></div>
+  <div style={styles.panel}><h3 style={{color:"#60a5fa",fontSize:18,fontWeight:700,marginBottom:12}}>Card Values</h3>
     <div style={styles.exRow}><Card rank="A" suit="♠" size="sm"/><span style={{color:"#d1d5db"}}>Ace = 1</span></div>
     <div style={styles.exRow}><Card rank="5" suit="♥" size="sm"/><Card rank="7" suit="♦" size="sm"/><span style={{color:"#d1d5db"}}>2-9 = Face Value</span></div>
     <div style={styles.exRow}><Card rank="K" suit="♠" size="sm"/><Card rank="10" suit="♣" size="sm"/><span style={{color:"#d1d5db"}}>10, J, Q, K = 0</span></div>
   </div>
-  <div style={styles.panel}><h3 style={{color:"#facc15",fontSize:18,fontWeight:700,marginBottom:12}}>✏️ Examples</h3>
+  <div style={styles.panel}><h3 style={{color:"#facc15",fontSize:18,fontWeight:700,marginBottom:12}}>Examples</h3>
     <div style={styles.exRow}><div style={{display:"flex",gap:4}}><Card rank="7" suit="♠" size="sm"/><Card rank="5" suit="♥" size="sm"/></div><span style={{color:"#d1d5db"}}>7+5=12 → 2</span></div>
     <div style={styles.exRow}><div style={{display:"flex",gap:4}}><Card rank="K" suit="♦" size="sm"/><Card rank="9" suit="♣" size="sm"/></div><span style={{color:"#d1d5db"}}>0+9 = Natural 9</span></div>
     <div style={styles.exRow}><div style={{display:"flex",gap:4}}><Card rank="6" suit="♥" size="sm"/><Card rank="4" suit="♠" size="sm"/></div><span style={{color:"#d1d5db"}}>6+4=10 → 0</span></div>
@@ -96,25 +97,25 @@ function L3(){return <div>
 </div>;}
 
 function L4(){return <div>
-  <div style={styles.panel}><h3 style={{color:"#4ade80",fontSize:18,fontWeight:700,marginBottom:10}}>🏦 Banker Third Card</h3>
+  <div style={styles.panel}><h3 style={{color:"#4ade80",fontSize:18,fontWeight:700,marginBottom:10}}>Banker Third Card</h3>
     <div style={styles.ruleBlue}><strong>If Player Stands:</strong> Banker draws 0-5, stands 6-7</div>
-    <div style={styles.ruleRed}><strong>If Player Draws:</strong> Use chart ↓</div></div>
+    <div style={styles.ruleRed}><strong>If Player Draws:</strong> Use chart below</div></div>
   <div style={styles.panel}><table style={{width:"100%",borderCollapse:"collapse",fontSize:13}}><thead><tr><th style={{padding:8,border:"1px solid #4b5563",background:"#374151",color:"#d1d5db"}}>Banker</th><th style={{padding:8,border:"1px solid #4b5563",background:"#374151",color:"#86efac"}}>Draws</th><th style={{padding:8,border:"1px solid #4b5563",background:"#374151",color:"#fca5a5"}}>Stands</th></tr></thead><tbody>
     {[["0, 1, 2","ALWAYS draws","Never stands"],["3","0-7, 9","8 only"],["4","2-7","0, 1, 8, 9"],["5","4-7","0-3, 8, 9"],["6","6-7","0-5, 8, 9"],["7","NEVER draws","Always stands"]].map((r,i)=><tr key={i}><td style={{padding:8,border:"1px solid #4b5563",color:"#fff",fontWeight:700}}>{r[0]}</td><td style={{padding:8,border:"1px solid #4b5563",color:"#86efac"}}>{r[1]}</td><td style={{padding:8,border:"1px solid #4b5563",color:"#fca5a5"}}>{r[2]}</td></tr>)}
   </tbody></table></div>
-  <div style={styles.panel}><h3 style={{color:"#facc15",fontSize:16,fontWeight:700,marginBottom:10}}>🧠 Shrinking Window</h3>
+  <div style={styles.panel}><h3 style={{color:"#facc15",fontSize:16,fontWeight:700,marginBottom:10}}>Shrinking Window</h3>
     <p style={{color:"#d1d5db",fontSize:13,marginBottom:10}}>As Banker's total goes up, the draw range gets <strong style={{color:"#fff"}}>smaller</strong>:</p>
     <div style={{background:"#2d3748",borderRadius:8,padding:12,marginBottom:10}}>
       {[["Banker 3:","Draws on 0,1,2,3,4,5,6,7,9","(only exception: 8)"],["Banker 4:","Draws on 2,3,4,5,6,7","(drops 0, 1, 8, 9)"],["Banker 5:","Draws on 4,5,6,7","(drops 0-3, 8, 9)"],["Banker 6:","Draws on 6,7 only","(tightest window)"]].map((r,i)=><div key={i} style={{display:"flex",alignItems:"center",gap:10,marginBottom:i<3?8:0}}><span style={{color:"#fff",fontWeight:700,width:80}}>{r[0]}</span><span style={{color:"#86efac"}}>{r[1]}</span><span style={{color:"#fca5a5",fontSize:12}}>{r[2]}</span></div>)}
     </div>
-    <p style={{color:"#facc15",fontSize:13,fontWeight:600}}>💡 Banker 3 draws on everything except 8. Then the window shrinks by 2 each step.</p>
+    <p style={{color:"#facc15",fontSize:13,fontWeight:600}}>Banker 3 draws on everything except 8. Then the window shrinks by 2 each step.</p>
   </div>
 </div>;}
 
 function L5(){return <div>
-  <div style={styles.panel}><h3 style={{color:"#4ade80",fontSize:18,fontWeight:700,marginBottom:12}}>💰 Payouts</h3>
+  <div style={styles.panel}><h3 style={{color:"#4ade80",fontSize:18,fontWeight:700,marginBottom:12}}>Payouts</h3>
     <div style={styles.ruleGreen}>Player wins: Pays 1 to 1 (even money)</div><div style={styles.ruleYellow}>Banker wins: Pays 1 to 1 minus 5% commission</div><div style={styles.ruleBlue}>Tie: Pays 8 to 1. Player and Banker bets push.</div></div>
-  <div style={styles.panel}><h3 style={{color:"#f87171",fontSize:16,fontWeight:700,marginBottom:8}}>🧮 5% Commission: Divide by 20</h3>
+  <div style={styles.panel}><h3 style={{color:"#f87171",fontSize:16,fontWeight:700,marginBottom:8}}>5% Commission: Divide by 20</h3>
     <div style={styles.exRow}><strong style={{color:"#fff"}}>$25 bet:</strong><span style={{color:"#d1d5db"}}>$1.25 commission → pays $23.75</span></div>
     <div style={styles.exRow}><strong style={{color:"#fff"}}>$100 bet:</strong><span style={{color:"#d1d5db"}}>$5.00 commission → pays $95.00</span></div></div>
 </div>;}
@@ -200,7 +201,7 @@ function MistakeDetail({m}){
         <div style={{display:"flex",alignItems:"center",gap:10,marginBottom:6,padding:8,background:"#2d3748",borderRadius:6}}><span style={{color:"#60a5fa",fontWeight:700,fontSize:12,minWidth:110}}>Player 3rd Card:</span><Card rank={m.pThird.rank} suit={m.pThird.suit} size="sm"/><span style={{color:"#d1d5db",fontSize:13,fontWeight:700}}>{"= "+CV[m.pThird.rank]}</span></div>
         <div style={{display:"flex",alignItems:"center",gap:10,padding:8,background:"#2d3748",borderRadius:6}}><span style={{color:"#e88a8a",fontWeight:700,fontSize:12,minWidth:110}}>Banker Total:</span><span style={{color:"#fff",fontSize:18,fontWeight:800}}>{m.bTotal}</span></div>
       </div>}
-      {m.trap&&<p style={{color:"#fbbf24",fontStyle:"italic",fontSize:13}}>{"💡 "+m.trap}</p>}
+      {m.trap&&<p style={{color:"#fbbf24",fontSize:13}}>{m.trap}</p>}
     </div>}
   </div>;
 }
@@ -230,7 +231,7 @@ function TrainingPage({goHome}){
   const tot=quiz.length||10;
 
   if(mode==="menu")return <div style={{minHeight:"100vh",display:"flex",flexDirection:"column",background:"#0f172a",color:"#fff",fontFamily:"-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif"}}>
-    <div style={styles.topBar}><button style={styles.topBarLink} onClick={goHome}>← Home</button><div style={{flex:1,textAlign:"center",fontSize:18,fontWeight:700,color:"#60a5fa"}}>🧠 Training Modules</div><div style={{minWidth:100}}/></div>
+    <div style={styles.topBar}><button style={styles.topBarLink} onClick={goHome}>← Home</button><div style={{flex:1,textAlign:"center",fontSize:18,fontWeight:700,color:"#60a5fa"}}>Training Modules</div><div style={{minWidth:100}}/></div>
     <div style={{flex:1,overflowY:"auto",padding:20}}><div style={{maxWidth:680,margin:"0 auto"}}>
       {MODULES.map(m=><button key={m.id} style={{...styles.modItem,background:m.bg,border:"1px solid rgba(255,255,255,0.1)",padding:0,overflow:"hidden"}} onClick={()=>{setCur(m.id);setDiff(null);setMode("learn");}}>
         <div style={{width:64,minHeight:72,display:"flex",alignItems:"center",justifyContent:"center",background:"rgba(0,0,0,0.25)",borderRight:"1px solid rgba(255,255,255,0.08)",flexShrink:0}}>
@@ -627,7 +628,7 @@ export default function App(){
       <div onClick={()=>setV("train")} style={{width:280,padding:0,borderRadius:16,cursor:"pointer",textAlign:"left",border:"1px solid rgba(96,165,250,0.2)",background:"linear-gradient(135deg,#172554,#1e3a5f)",transition:"all 0.3s",overflow:"hidden"}}>
         <div style={{padding:"28px 24px 20px"}}>
           <div style={{fontSize:20,fontWeight:800,marginBottom:8,color:"#60a5fa"}}>Training Modules</div>
-          <div style={{fontSize:13,color:"#94a3b8",lineHeight:1.6}}>Learn rules step by step with quizzes across 5 modules.</div>
+          <div style={{fontSize:13,color:"#94a3b8",lineHeight:1.6}}>Learn rules step by step with quizzes across 4 modules.</div>
         </div>
         <div style={{padding:"12px 24px",borderTop:"1px solid rgba(96,165,250,0.15)",color:"#60a5fa",fontSize:13,fontWeight:600}}>Start Learning ›</div>
       </div>

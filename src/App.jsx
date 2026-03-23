@@ -596,7 +596,7 @@ export default function App(){
   if(view==="home")return <div style={{display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"flex-start",minHeight:"100vh",padding:"40px 20px 20px",background:"#0f172a",color:"#fff",fontFamily:"-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif"}}>
     <div style={{textAlign:"center",marginBottom:40}}>
       <h1 style={{fontSize:32,fontWeight:800,color:"#fff",letterSpacing:-1}}>Baccarat Dealer</h1>
-      <h1 style={{fontSize:32,fontWeight:800,background:"linear-gradient(90deg,#60a5fa,#e88a8a)",WebkitBackgroundClip:"text",WebkitTextFillColor:"transparent",marginTop:-4}}>Training App</h1>
+      <h1 style={{fontSize:32,fontWeight:800,background:"linear-gradient(90deg,#60a5fa,#e88a8a)",WebkitBackgroundClip:"text",WebkitTextFillColor:"transparent",marginTop:2,paddingBottom:4}}>Training App</h1>
     </div>
     <div style={{display:"flex",gap:20,justifyContent:"center",flexWrap:"wrap"}}>
       <div onClick={()=>setV("train")} style={{width:280,padding:0,borderRadius:16,cursor:"pointer",textAlign:"left",border:"1px solid rgba(96,165,250,0.2)",background:"linear-gradient(135deg,#172554,#1e3a5f)",transition:"all 0.3s",overflow:"hidden"}}>

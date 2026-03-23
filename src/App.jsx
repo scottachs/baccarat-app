@@ -39,8 +39,7 @@ const styles = {
 
 const MODULES=[
   {id:1,title:"Card Values & Totals",icon:"1",desc:"How every card is valued in Baccarat",color:"#22d3ee",bg:"linear-gradient(135deg,#083344,#164e63)"},
-  {id:2,title:"Naturals & Standing Rules",icon:"8",desc:"When the game stops immediately",color:"#4ade80",bg:"linear-gradient(135deg,#052e16,#14532d)"},
-  {id:3,title:"Player Third Card Rule",icon:"P",desc:"Know when Player draws or stands",color:"#60a5fa",bg:"linear-gradient(135deg,#172554,#1e3a5f)"},
+  {id:3,title:"Player Drawing Rules",icon:"P",desc:"Naturals, standing, and when Player draws",color:"#60a5fa",bg:"linear-gradient(135deg,#172554,#1e3a5f)"},
   {id:4,title:"Banker Third Card Rule",icon:"B",desc:"3 difficulty levels: Beginner, Advanced, Expert",color:"#e88a8a",bg:"linear-gradient(135deg,#450a0a,#7f1d1d)"},
   {id:5,title:"Payouts & Commission",icon:"5%",desc:"5% commission, tie bets, procedures",color:"#c084fc",bg:"linear-gradient(135deg,#2e1065,#4c1d95)"},
 ];
@@ -65,9 +64,35 @@ function L2(){return <div>
 </div>;}
 
 function L3(){return <div>
-  <div style={styles.panel}><h3 style={{color:"#4ade80",fontSize:18,fontWeight:700,marginBottom:10}}>👤 Player Third Card</h3>
-    <div style={styles.ruleGreen}>0-5 → DRAWS</div><div style={styles.ruleYellow}>6-7 → STANDS</div><div style={styles.ruleBlue}>8-9 → NATURAL</div></div>
-  <div style={styles.panel}><p style={{color:"#d1d5db",fontSize:14}}><strong style={{color:"#fff"}}>"5 and under hits. 6-7 stands."</strong></p></div>
+  <div style={styles.panel}>
+    <h3 style={{color:"#60a5fa",fontSize:18,fontWeight:700,marginBottom:10}}>Why Player Rules Matter</h3>
+    <p style={{color:"#d1d5db",fontSize:14,lineHeight:1.6}}>As the dealer, the Player hand is always acted on first. You must know immediately whether to draw a third card, stand, or announce a Natural. Getting this wrong delays the game and can lead to dealing errors. The Player rules are simpler than Banker rules, so mastering them first builds a strong foundation.</p>
+  </div>
+  <div style={styles.panel}>
+    <h3 style={{color:"#4ade80",fontSize:18,fontWeight:700,marginBottom:10}}>Naturals: 8 or 9</h3>
+    <p style={{color:"#d1d5db",fontSize:14,lineHeight:1.6,marginBottom:12}}>If either the Player or Banker has 8 or 9 on their first two cards, it is called a Natural. The hand is over immediately and no more cards are drawn for either side. As the dealer, you announce the Natural and proceed directly to determining the winner.</p>
+    <div style={styles.ruleGreen}>8 or 9 on first two cards = <strong>NATURAL</strong>. No more cards for either hand.</div>
+  </div>
+  <div style={styles.panel}>
+    <h3 style={{color:"#60a5fa",fontSize:18,fontWeight:700,marginBottom:10}}>Player Standing Rule: 6 or 7</h3>
+    <p style={{color:"#d1d5db",fontSize:14,lineHeight:1.6,marginBottom:12}}>If the Player total is 6 or 7, the Player stands. No third card is drawn. This is important because when the Player stands, the Banker follows a simpler set of rules for their own third card decision.</p>
+    <div style={styles.ruleYellow}>Player has 6 or 7 = <strong>PLAYER STANDS</strong>. No third card.</div>
+  </div>
+  <div style={styles.panel}>
+    <h3 style={{color:"#f87171",fontSize:18,fontWeight:700,marginBottom:10}}>Player Drawing Rule: 0 through 5</h3>
+    <p style={{color:"#d1d5db",fontSize:14,lineHeight:1.6,marginBottom:12}}>If the Player total is 0 through 5, the Player must draw a third card. This third card is dealt face up and its value becomes critical for determining what the Banker does next.</p>
+    <div style={styles.ruleRed}>Player has 0 through 5 = <strong>PLAYER DRAWS</strong> a third card.</div>
+  </div>
+  <div style={styles.panel}>
+    <h3 style={{color:"#facc15",fontSize:18,fontWeight:700,marginBottom:12}}>Quick Reference</h3>
+    <div style={styles.exRow}><strong style={{color:"#4ade80",minWidth:90}}>8 or 9</strong><span style={{color:"#d1d5db"}}>Natural. Hand is over. No more cards.</span></div>
+    <div style={styles.exRow}><strong style={{color:"#facc15",minWidth:90}}>6 or 7</strong><span style={{color:"#d1d5db"}}>Player stands. No third card drawn.</span></div>
+    <div style={styles.exRow}><strong style={{color:"#f87171",minWidth:90}}>0 through 5</strong><span style={{color:"#d1d5db"}}>Player draws a third card.</span></div>
+  </div>
+  <div style={styles.panel}>
+    <h3 style={{color:"#60a5fa",fontSize:18,fontWeight:700,marginBottom:10}}>Remember</h3>
+    <p style={{color:"#d1d5db",fontSize:14,lineHeight:1.6}}>The simple way to remember: <strong style={{color:"#fff"}}>5 and under always draws. 6 and 7 always stands. 8 and 9 is a Natural.</strong> As a dealer, always check both hands, Player and Banker, for Naturals first before deciding whether the Player draws.</p>
+  </div>
 </div>;}
 
 function L4(){return <div>
@@ -94,12 +119,12 @@ function L5(){return <div>
     <div style={styles.exRow}><strong style={{color:"#fff"}}>$100 bet:</strong><span style={{color:"#d1d5db"}}>$5.00 commission → pays $95.00</span></div></div>
 </div>;}
 
-const LM={1:L1,2:L2,3:L3,4:L4,5:L5,7:L4};
+const LM={1:L1,3:L3,4:L4,5:L5};
 
 /* QUIZ GENERATORS */
 function g1(){const qs=[];for(let i=0;i<10;i++){const cards=i>6?[rc(),rc(),rc()]:[rc(),rc()];const t=ht(cards);const opts=[t];while(opts.length<4){const n=Math.floor(Math.random()*10);if(!opts.includes(n))opts.push(n);}qs.push({cards,correct:t,options:shuf(opts),q:"Hand total?"});}return qs;}
 function g2(){const qs=[];for(let i=0;i<10;i++){const pC=rh(),bC=rh(),pT=ht(pC),bT=ht(bC);if(pT>=8||bT>=8)qs.push({pCards:pC,bCards:bC,q:"What happens?",correct:"Natural",options:["Natural","Player draws","Player stands","Both draw"]});else if(pT>=6)qs.push({pCards:pC,bCards:bC,q:"Player has "+pT+"?",correct:"STANDS",options:["STANDS","DRAWS","Natural","Both stand"]});else qs.push({pCards:pC,bCards:bC,q:"Player has "+pT+"?",correct:"DRAWS",options:["STANDS","DRAWS","Natural","Both stand"]});}return qs;}
-function g3(){const qs=[];for(let i=0;i<10;i++){let pC=rh(),pT=ht(pC);while(pT>=8){pC[1]=rc();pT=ht(pC);}qs.push({pCards:pC,q:"Player "+pT+". Draw or stand?",correct:pT<=5?"DRAW":"STAND",options:["DRAW","STAND"]});}return qs;}
+function g3(){const qs=[];for(let i=0;i<10;i++){let pC=rh(),pT=ht(pC);if(i<4){while(pT>=6){pC[1]=rc();pT=ht(pC);}qs.push({pCards:pC,q:"Player has "+pT+". Draw or stand?",correct:"DRAW",options:["DRAW","STAND","NATURAL"]});}else if(i<7){while(pT<6||pT>7){pC[1]=rc();pT=ht(pC);}qs.push({pCards:pC,q:"Player has "+pT+". Draw or stand?",correct:"STAND",options:["DRAW","STAND","NATURAL"]});}else{while(pT<8){pC[1]=rc();pT=ht(pC);}qs.push({pCards:pC,q:"Player has "+pT+". Draw or stand?",correct:"NATURAL",options:["DRAW","STAND","NATURAL"]});}}return shuf(qs);}
 
 function g4Beg(){
   return shuf([
@@ -160,7 +185,7 @@ function g4Exp(){
 }
 function g5(){const qs=[];const amts=[25,30,35,40,45,50,55,60,65,70,75,80,85,90,95,100];for(let i=0;i<10;i++){const b=amts[Math.floor(Math.random()*amts.length)],p=b-b*0.05,cm=b*0.05;const opts=new Set();opts.add(p);while(opts.size<4){const off=(Math.floor(Math.random()*8)+1)*(Math.random()<0.5?-1:1)*1.25;const w=parseFloat((p+off).toFixed(2));if(w>0&&w!==p)opts.add(w);}const cmStr=cm%1===0?"$"+cm:"$"+cm.toFixed(2);const pStr=p%1===0?"$"+p:"$"+p.toFixed(2);qs.push({q:"Banker wins. Bet is $"+b+". Payout?",correct:"$"+(p%1===0?p:p.toFixed(2)),options:shuf([...opts]).map(v=>"$"+(v%1===0?v:v.toFixed(2))),trap:"$"+b+" × 0.05 = "+cmStr+". Payout = $"+b+" - "+cmStr+" = "+pStr});}return qs;}
 function g7(){return shuf(g4Exp()).slice(0,2);}
-const GENS={1:g1,2:g2,3:g3,5:g5,7:g7};
+const GENS={1:g1,3:g3,5:g5};
 
 function MistakeDetail({m}){
   const[open,setO]=useState(false);

@@ -356,19 +356,30 @@ function SimPage({goHome}){
   const[bet,setBet]=useState(null);
   const[wrn,setWrn]=useState([]);
   const[hErr,setHE]=useState(0);
+  const[errLog,setErrLog]=useState([]);
+  const[stepErrs,setStepErrs]=useState(0);
+  const[showHint,setShowHint]=useState(null);
   const[st,setSt]=useState({h:0,p:0,e:0});
   const[comm,setCm]=useState(0);
   const[pOps,setPOps]=useState([]);
 
   function drw(){let s=shoe.slice();if(s.length<10)s=mkShoe();const c=s.pop();setShoe(s);return c;}
-  function aw(m){setWrn(w=>[...w,{msg:m}]);setHE(e=>e+1);}
+  function aw(m){
+    const newSE=stepErrs+1;
+    setStepErrs(newSE);
+    setWrn([{msg:m}]);
+    setHE(function(e){return e+1;});
+    setErrLog(function(el){return[...el,{msg:m,pC:[...pC],bC:[...bC],pTh:pTh,bTh:bTh,pT:ht(pC),bT:ht(bC)}];});
+    if(newSE>=2)setShowHint(m.replace("⚠️ ",""));
+  }
+  function clearStepErrs(){setStepErrs(0);setShowHint(null);setWrn([]);}
 
   function deal(){
     let s=shoe.slice();if(s.length<20)s=mkShoe();
     const c1=s.pop(),c2=s.pop(),c3=s.pop(),c4=s.pop();setShoe(s);
     const b=genBet();setBet(b);
     setPC([c1,c3]);setBC([c2,c4]);setPTh(null);setBTh(null);
-    setWrn([]);setHE(0);setPh("pa");
+    setWrn([]);setHE(0);setErrLog([]);setStepErrs(0);setShowHint(null);setPh("pa");
   }
 
   const pT=ht(pC),bT=ht(bC);
@@ -378,22 +389,22 @@ function SimPage({goHome}){
     if(isN){
       if(a==="nat-x"){aw("⚠️ It IS a Natural, but who wins?");return;}
       const natW=pT>bT?"Player":bT>pT?"Banker":"Tie";
-      if(a==="nat-p"){if(natW==="Player"){setPOps(bldO());setPh("po");}else if(natW==="Tie")aw("⚠️ Both Naturals! This is a Tie.");else aw("⚠️ Banker wins, not Player.");}
-      else if(a==="nat-b"){if(natW==="Banker"){setPOps(bldO());setPh("po");}else if(natW==="Tie")aw("⚠️ Both Naturals! This is a Tie.");else aw("⚠️ Player wins, not Banker.");}
-      else if(a==="nat-t"){if(natW==="Tie"){setPOps(bldO());setPh("po");}else aw("⚠️ Not a Tie. "+natW+" wins.");}
-      else aw("⚠️ "+(pT>=8?"Player":"Banker")+" has "+(pT>=8?pT:bT)+" — NATURAL!");
+      if(a==="nat-p"){if(natW==="Player"){clearStepErrs();setPOps(bldO());setPh("po");}else if(natW==="Tie")aw("⚠️ Both hands have Naturals with the same total. This is a Tie.");else aw("⚠️ Banker has "+bT+" which beats Player "+pT+". Select Natural — Banker.");}
+      else if(a==="nat-b"){if(natW==="Banker"){clearStepErrs();setPOps(bldO());setPh("po");}else if(natW==="Tie")aw("⚠️ Both hands have Naturals with the same total. This is a Tie.");else aw("⚠️ Player has "+pT+" which beats Banker "+bT+". Select Natural — Player.");}
+      else if(a==="nat-t"){if(natW==="Tie"){clearStepErrs();setPOps(bldO());setPh("po");}else aw("⚠️ The totals are not equal. "+natW+" has the higher Natural. Select Natural — "+natW+".");}
+      else aw("⚠️ "+(pT>=8?"Player has "+pT:"Banker has "+bT)+" which is a Natural. Look for Natural options.");
       return;
     }
     if(a==="nat-x"||a==="nat-p"||a==="nat-b"){aw("⚠️ Not Natural. P:"+pT+" B:"+bT);return;}
-    if(pT<=5){if(a==="draw"){setPTh(drw());setPh("ba");}else aw("⚠️ Player "+pT+" must DRAW.");}
-    else{if(a==="stand")setPh("ba");else aw("⚠️ Player "+pT+" must STAND.");}
+    if(pT<=5){if(a==="draw"){setPTh(drw());clearStepErrs();setPh("ba");}else aw("⚠️ Player "+pT+" must DRAW.");}
+    else{if(a==="stand"){clearStepErrs();setPh("ba");}else aw("⚠️ Player "+pT+" must STAND.");}
   }
   function hB(a){
     let sd;if(pTh===null)sd=bT<=5;else{if(bT<=2)sd=true;else if(bT===7)sd=false;else sd=bd(bT,pTh.rank);}
-    if(a==="draw"&&sd){setBTh(drw());setPh("cw");}
-    else if(a==="stand"&&!sd)setPh("cw");
-    else if(a==="draw")aw("⚠️ Banker "+bT+" should STAND."+(pTh===null?" (Player stands → simple rule)":""));
-    else aw("⚠️ Banker "+bT+" should DRAW."+(pTh===null?" (Player stands → simple rule)":""));
+    if(a==="draw"&&sd){setBTh(drw());clearStepErrs();setPh("cw");}
+    else if(a==="stand"&&!sd){clearStepErrs();setPh("cw");}
+    else if(a==="draw")aw("⚠️ Banker has "+bT+" and should stand."+(pTh===null?" Player stood, so Banker uses the simple rule: 6 and 7 stand.":" Based on the Player third card, Banker stands.")+" Select Banker Stands.");
+    else aw("⚠️ Banker has "+bT+" and should draw."+(pTh===null?" Player stood, so Banker uses the simple rule: 0 through 5 draws.":" Based on the Player third card, Banker draws.")+" Select Banker Draws.");
   }
   function gF(){let fP=pT,fB=bT;if(pTh){let s=0;for(let i=0;i<pC.length;i++)s+=CV[pC[i].rank];fP=(s+CV[pTh.rank])%10;}if(bTh){let s2=0;for(let i=0;i<bC.length;i++)s2+=CV[bC[i].rank];fB=(s2+CV[bTh.rank])%10;}return{fp:fP,fb:fB};}
   const fn=gF(),fp=fn.fp,fb2=fn.fb;
@@ -422,11 +433,12 @@ function SimPage({goHome}){
     while(u.length<4)u.push(fmt(Math.floor(Math.random()*tb*2)));
     const r=u.slice(0,4);if(!r.includes(cv))r[r.length-1]=cv;return shuf(r);
   }
-  function hW(pick){const actual=fp>fb2?"Player":fb2>fp?"Banker":"Tie";if(pick===actual){setPOps(bldO());setPh("po");}else aw("⚠️ Player has "+fp+", Banker has "+fb2+". Winner is "+actual+".");}
+  function hW(pick){const actual=fp>fb2?"Player":fb2>fp?"Banker":"Tie";if(pick===actual){clearStepErrs();setPOps(bldO());setPh("po");}else aw("⚠️ Player has "+fp+" and Banker has "+fb2+". The winning hand is "+actual+". Select "+actual+".");}
   function hPay(pk){
     const cp=cP(),cv=fmt(cp.pay);
     if(pk.replace(/\s/g,"")===cv.replace(/\s/g,"")){
       setCm(c=>c+cp.cm);
+      clearStepErrs();
       setSt(s=>({h:s.h+1,p:s.p+(hErr===0?1:0),e:s.e+hErr}));setPh("done");
     }else aw("⚠️ Payout error: "+cp.d+". Correct answer is: "+cv);
   }
@@ -470,14 +482,14 @@ function SimPage({goHome}){
 
     {bet&&ph!=="ready"&&ph!=="done"&&<div>
       <div style={bacTable}>
-        <div style={{display:"flex",justifyContent:"space-around",padding:"8px 12px 12px",minHeight:130}}>
-          <div style={{display:"flex",flexDirection:"column",alignItems:"center",gap:4,flex:1}}>
+        <div style={{display:"flex",justifyContent:"space-around",padding:"8px 12px 12px",minHeight:130,position:"relative"}}>
+          <div style={{display:"flex",flexDirection:"column",alignItems:"center",gap:4,flex:1,zIndex:1}}>
             <div style={{fontSize:10,textTransform:"uppercase",letterSpacing:2,color:"#60a5fa",fontWeight:700}}>Player</div>
             <div style={{display:"flex",gap:3,justifyContent:"center"}}>{pC.map((c,i)=><Card key={i} rank={c.rank} suit={c.suit}/>)}{pTh&&<div style={{marginLeft:4,borderLeft:"2px solid rgba(212,160,23,0.3)",paddingLeft:4}}><Card rank={pTh.rank} suit={pTh.suit}/></div>}</div>
             {pC.length===2&&<div style={{fontSize:22,fontWeight:800,color:"#60a5fa",textShadow:"0 2px 6px rgba(0,0,0,0.5)"}}>{rT(pC,pTh)}</div>}
           </div>
-          <div style={{width:2,background:"rgba(212,160,23,0.4)",margin:"0 8px",alignSelf:"stretch"}}/>
-          <div style={{display:"flex",flexDirection:"column",alignItems:"center",gap:4,flex:1}}>
+          <div style={{width:3,background:"#d4a017",margin:"0 6px",alignSelf:"stretch",zIndex:2,flexShrink:0}}/>
+          <div style={{display:"flex",flexDirection:"column",alignItems:"center",gap:4,flex:1,zIndex:1}}>
             <div style={{fontSize:10,textTransform:"uppercase",letterSpacing:2,color:"#e88a8a",fontWeight:700}}>Banker</div>
             <div style={{display:"flex",gap:3,justifyContent:"center"}}>{bC.map((c,i)=><Card key={i} rank={c.rank} suit={c.suit}/>)}{bTh&&<div style={{marginLeft:4,borderLeft:"2px solid rgba(212,160,23,0.3)",paddingLeft:4}}><Card rank={bTh.rank} suit={bTh.suit}/></div>}</div>
             {bC.length===2&&<div style={{fontSize:22,fontWeight:800,color:"#e88a8a",textShadow:"0 2px 6px rgba(0,0,0,0.5)"}}>{rT(bC,bTh)}</div>}
@@ -505,11 +517,19 @@ function SimPage({goHome}){
 
     {wrn.map((w,i)=><div key={i} style={styles.warnBox}>{w.msg}</div>)}
 
+    {showHint&&<div style={{position:"fixed",top:0,left:0,right:0,bottom:0,background:"rgba(0,0,0,0.7)",zIndex:100,display:"flex",alignItems:"center",justifyContent:"center",padding:20}}>
+      <div style={{background:"#1e293b",border:"1px solid #374151",borderRadius:16,padding:28,maxWidth:400,width:"100%",textAlign:"center"}}>
+        <p style={{color:"#f87171",fontWeight:700,fontSize:18,marginBottom:12}}>Incorrect</p>
+        <p style={{color:"#d1d5db",fontSize:15,lineHeight:1.6,marginBottom:20}} dangerouslySetInnerHTML={{__html:showHint.replace(/Player/g,'<span style="color:#60a5fa;font-weight:700">Player</span>').replace(/Banker/g,'<span style="color:#e88a8a;font-weight:700">Banker</span>').replace(/Tie/g,'<span style="color:#4ade80;font-weight:700">Tie</span>')}}/>
+        <button style={{...styles.btn,background:"#374151",color:"#fff",padding:"12px 28px"}} onClick={()=>setShowHint(null)}>Got It</button>
+      </div>
+    </div>}
+
     {ph==="pa"&&<div style={{marginTop:12}}>
       {isN?<div>
         <div style={{display:"grid",gridTemplateColumns:"1fr 1fr 1fr",gap:8}}>
           <button style={{...styles.btn,background:"#60a5fa",color:"#0f172a"}} onClick={()=>hP("nat-p")}>Natural — Player</button>
-          <button style={{...styles.btn,background:"#16a34a",color:"#fff"}} onClick={()=>hP("nat-t")}>Natural — Tie</button>
+          <button style={{...styles.btn,background:"#16a34a",color:"#fff"}} onClick={()=>hP("nat-t")}>Tie</button>
           <button style={{...styles.btn,background:"#e88a8a",color:"#1a1a2e"}} onClick={()=>hP("nat-b")}>Natural — Banker</button>
         </div>
       </div>:<div>
@@ -542,6 +562,21 @@ function SimPage({goHome}){
       <div style={{padding:"24px 16px",borderRadius:16,textAlign:"center",border:"2px solid",borderColor:hErr===0?"#16a34a":"#d97706",background:hErr===0?"rgba(20,83,45,0.15)":"rgba(113,63,18,0.15)"}}>
         <h3 style={{fontSize:18,fontWeight:700,marginTop:6}}>{hErr===0?"Correct":"Complete"}</h3>
         {hErr>0&&<p style={{color:"#fbbf24",marginTop:3,fontSize:13}}>{hErr+" error"+(hErr>1?"s":"")}</p>}
+        {hErr>0&&<div style={{marginTop:12}}>
+          {errLog.map((err,idx)=><div key={idx} style={{marginBottom:10,padding:12,background:"rgba(220,38,38,0.1)",border:"1px solid rgba(220,38,38,0.3)",borderRadius:10}}>
+            <p style={{color:"#fca5a5",fontSize:13,fontWeight:600,marginBottom:8}}>{err.msg.replace("⚠️ ","")}</p>
+            <div style={{display:"flex",justifyContent:"space-around",padding:8,background:"rgba(0,0,0,0.2)",borderRadius:8}}>
+              <div style={{display:"flex",flexDirection:"column",alignItems:"center",gap:3,flex:1}}>
+                <div style={{fontSize:9,textTransform:"uppercase",letterSpacing:2,color:"#60a5fa",fontWeight:700}}>Player</div>
+                <div style={{display:"flex",gap:2,flexWrap:"wrap",justifyContent:"center"}}>{err.pC.map((c,i)=><Card key={i} rank={c.rank} suit={c.suit} size="sm"/>)}{err.pTh&&<div style={{marginLeft:3,borderLeft:"2px solid rgba(255,255,255,0.2)",paddingLeft:3}}><Card rank={err.pTh.rank} suit={err.pTh.suit} size="sm"/></div>}</div>
+              </div>
+              <div style={{display:"flex",flexDirection:"column",alignItems:"center",gap:3,flex:1}}>
+                <div style={{fontSize:9,textTransform:"uppercase",letterSpacing:2,color:"#e88a8a",fontWeight:700}}>Banker</div>
+                <div style={{display:"flex",gap:2,flexWrap:"wrap",justifyContent:"center"}}>{err.bC.map((c,i)=><Card key={i} rank={c.rank} suit={c.suit} size="sm"/>)}{err.bTh&&<div style={{marginLeft:3,borderLeft:"2px solid rgba(255,255,255,0.2)",paddingLeft:3}}><Card rank={err.bTh.rank} suit={err.bTh.suit} size="sm"/></div>}</div>
+              </div>
+            </div>
+          </div>)}
+        </div>}
         <div style={{marginTop:16,padding:12,background:"rgba(0,0,0,0.2)",borderRadius:12}}>
           <div style={{display:"flex",justifyContent:"space-around",marginBottom:8}}>
             <div style={{display:"flex",flexDirection:"column",alignItems:"center",gap:3,minWidth:0,flex:1}}>

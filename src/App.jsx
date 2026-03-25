@@ -13,8 +13,8 @@ function shuf(a){const r=a.slice();for(let i=r.length-1;i>0;i--){const j=Math.fl
 
 function Card({rank,suit,size="md"}){
   const isR=suit==="♥"||suit==="♦";
-  const sz=size==="sm"?{width:48,minHeight:64,fontSize:12}:{width:64,minHeight:88,fontSize:14};
-  return <div style={{...sz,borderRadius:8,border:"2px solid #d1d5db",display:"inline-flex",flexDirection:"column",alignItems:"center",justifyContent:"center",background:"#fff",boxShadow:"0 2px 8px rgba(0,0,0,0.2)",fontWeight:700,color:isR?"#e53e3e":"#1a202c"}}><span>{rank}</span><span>{suit}</span></div>;
+  const sz=size==="sm"?{width:36,minHeight:50,fontSize:15}:{width:42,minHeight:58,fontSize:17};
+  return <div style={{...sz,borderRadius:5,border:"2px solid #d1d5db",display:"inline-flex",flexDirection:"column",alignItems:"center",justifyContent:"center",background:"#fff",boxShadow:"0 1px 4px rgba(0,0,0,0.2)",fontWeight:800,color:isR?"#e53e3e":"#1a202c",gap:0,lineHeight:1.1,flexShrink:0}}><span>{rank}</span><span style={{fontSize:sz.fontSize-5}}>{suit}</span></div>;
 }
 
 function PBar({current,total,label}){
@@ -31,7 +31,7 @@ const styles = {
   btn:{padding:"10px 20px",borderRadius:10,border:"none",cursor:"pointer",fontWeight:700,fontSize:14,transition:"all 0.2s"},
   quizOpt:{padding:12,borderRadius:8,border:"2px solid #fff",background:"#1f2937",cursor:"pointer",textAlign:"left",width:"100%",fontSize:14,color:"#fff",transition:"all 0.15s",marginBottom:8},
   warnBox:{padding:12,borderRadius:8,marginBottom:10,border:"2px solid #dc2626",fontSize:13,background:"rgba(220,38,38,0.15)",color:"#fca5a5"},
-  topBar:{display:"flex",alignItems:"center",padding:"12px 20px",background:"#0f172a",borderBottom:"1px solid #1e293b"},
+  topBar:{display:"flex",alignItems:"center",padding:"12px 20px",paddingTop:50,background:"#0f172a",borderBottom:"1px solid #1e293b"},
   topBarLink:{color:"#9ca3af",fontSize:13,cursor:"pointer",minWidth:100,background:"none",border:"none"},
   modItem:{width:"100%",textAlign:"left",padding:16,borderRadius:12,border:"1px solid #4b5563",background:"#1e293b",cursor:"pointer",transition:"all 0.2s",display:"flex",alignItems:"center",gap:16,marginBottom:10,color:"#fff"},
   statsBar:{display:"flex",justifyContent:"space-around",textAlign:"center",padding:12,flexWrap:"wrap",gap:8,background:"#1e293b",borderRadius:12,border:"1px solid #374151",marginBottom:16},
@@ -433,7 +433,7 @@ function SimPage({goHome}){
   function rT(cards,third){if(cards.length<2)return null;if(third){let s=0;for(let i=0;i<cards.length;i++)s+=CV[cards[i].rank];return(s+CV[third.rank])%10;}return ht(cards);}
 
   const base={minHeight:"100vh",display:"flex",flexDirection:"column",background:"#0f172a",color:"#fff",fontFamily:"-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif"};
-  const bacTable={position:"relative",background:"linear-gradient(180deg,#14532d,#1a6b35)",border:"4px solid #d4a017",borderRadius:"180px 180px 20px 20px",padding:"20px 16px 16px",marginBottom:16,boxShadow:"inset 0 0 40px rgba(0,0,0,0.3),0 4px 20px rgba(0,0,0,0.4)"};
+  const bacTable={position:"relative",background:"linear-gradient(180deg,#14532d,#1a6b35)",border:"3px solid #d4a017",borderRadius:"60px 60px 16px 16px",padding:"16px 12px 12px",marginBottom:16,boxShadow:"inset 0 0 30px rgba(0,0,0,0.3),0 4px 16px rgba(0,0,0,0.4)"};
 
   function betLabel(){
     if(!bet)return null;
@@ -449,10 +449,10 @@ function SimPage({goHome}){
 
     {ph==="ready"&&<div>
       <div style={bacTable}>
-        <div style={{display:"flex",justifyContent:"space-around",padding:"10px 20px 16px",minHeight:180}}>
-          <div style={{display:"flex",flexDirection:"column",alignItems:"center",gap:6}}><div style={{fontSize:11,textTransform:"uppercase",letterSpacing:3,color:"#60a5fa",fontWeight:700}}>Player</div></div>
-          <div style={{width:1,background:"rgba(212,160,23,0.2)"}}/>
-          <div style={{display:"flex",flexDirection:"column",alignItems:"center",gap:6}}><div style={{fontSize:11,textTransform:"uppercase",letterSpacing:3,color:"#e88a8a",fontWeight:700}}>Banker</div></div>
+        <div style={{display:"flex",justifyContent:"space-around",padding:"8px 12px 12px",minHeight:130}}>
+          <div style={{display:"flex",flexDirection:"column",alignItems:"center",gap:4,flex:1}}><div style={{fontSize:10,textTransform:"uppercase",letterSpacing:2,color:"#60a5fa",fontWeight:700}}>Player</div></div>
+          <div style={{width:2,background:"rgba(212,160,23,0.4)",margin:"0 8px",alignSelf:"stretch"}}/>
+          <div style={{display:"flex",flexDirection:"column",alignItems:"center",gap:4,flex:1}}><div style={{fontSize:10,textTransform:"uppercase",letterSpacing:2,color:"#e88a8a",fontWeight:700}}>Banker</div></div>
         </div>
         <div style={{display:"grid",gridTemplateColumns:"1fr 1fr 1fr",borderTop:"2px solid rgba(212,160,23,0.3)",marginTop:8}}>
           {["Player","Tie","Banker"].map((z,zi)=>{
@@ -470,17 +470,17 @@ function SimPage({goHome}){
 
     {bet&&ph!=="ready"&&ph!=="done"&&<div>
       <div style={bacTable}>
-        <div style={{display:"flex",justifyContent:"space-around",padding:"10px 20px 16px",minHeight:180}}>
-          <div style={{display:"flex",flexDirection:"column",alignItems:"center",gap:6}}>
-            <div style={{fontSize:11,textTransform:"uppercase",letterSpacing:3,color:"#60a5fa",fontWeight:700}}>Player</div>
-            <div style={{display:"flex",gap:4,justifyContent:"center"}}>{pC.map((c,i)=><Card key={i} rank={c.rank} suit={c.suit}/>)}{pTh&&<div style={{marginLeft:6,borderLeft:"2px solid rgba(212,160,23,0.3)",paddingLeft:6}}><Card rank={pTh.rank} suit={pTh.suit}/></div>}</div>
-            {pC.length===2&&<div style={{fontSize:26,fontWeight:800,color:"#60a5fa",textShadow:"0 2px 6px rgba(0,0,0,0.5)"}}>{rT(pC,pTh)}</div>}
+        <div style={{display:"flex",justifyContent:"space-around",padding:"8px 12px 12px",minHeight:130}}>
+          <div style={{display:"flex",flexDirection:"column",alignItems:"center",gap:4,flex:1}}>
+            <div style={{fontSize:10,textTransform:"uppercase",letterSpacing:2,color:"#60a5fa",fontWeight:700}}>Player</div>
+            <div style={{display:"flex",gap:3,justifyContent:"center"}}>{pC.map((c,i)=><Card key={i} rank={c.rank} suit={c.suit}/>)}{pTh&&<div style={{marginLeft:4,borderLeft:"2px solid rgba(212,160,23,0.3)",paddingLeft:4}}><Card rank={pTh.rank} suit={pTh.suit}/></div>}</div>
+            {pC.length===2&&<div style={{fontSize:22,fontWeight:800,color:"#60a5fa",textShadow:"0 2px 6px rgba(0,0,0,0.5)"}}>{rT(pC,pTh)}</div>}
           </div>
-          <div style={{width:1,background:"rgba(212,160,23,0.2)"}}/>
-          <div style={{display:"flex",flexDirection:"column",alignItems:"center",gap:6}}>
-            <div style={{fontSize:11,textTransform:"uppercase",letterSpacing:3,color:"#e88a8a",fontWeight:700}}>Banker</div>
-            <div style={{display:"flex",gap:4,justifyContent:"center"}}>{bC.map((c,i)=><Card key={i} rank={c.rank} suit={c.suit}/>)}{bTh&&<div style={{marginLeft:6,borderLeft:"2px solid rgba(212,160,23,0.3)",paddingLeft:6}}><Card rank={bTh.rank} suit={bTh.suit}/></div>}</div>
-            {bC.length===2&&<div style={{fontSize:26,fontWeight:800,color:"#e88a8a",textShadow:"0 2px 6px rgba(0,0,0,0.5)"}}>{rT(bC,bTh)}</div>}
+          <div style={{width:2,background:"rgba(212,160,23,0.4)",margin:"0 8px",alignSelf:"stretch"}}/>
+          <div style={{display:"flex",flexDirection:"column",alignItems:"center",gap:4,flex:1}}>
+            <div style={{fontSize:10,textTransform:"uppercase",letterSpacing:2,color:"#e88a8a",fontWeight:700}}>Banker</div>
+            <div style={{display:"flex",gap:3,justifyContent:"center"}}>{bC.map((c,i)=><Card key={i} rank={c.rank} suit={c.suit}/>)}{bTh&&<div style={{marginLeft:4,borderLeft:"2px solid rgba(212,160,23,0.3)",paddingLeft:4}}><Card rank={bTh.rank} suit={bTh.suit}/></div>}</div>
+            {bC.length===2&&<div style={{fontSize:22,fontWeight:800,color:"#e88a8a",textShadow:"0 2px 6px rgba(0,0,0,0.5)"}}>{rT(bC,bTh)}</div>}
           </div>
         </div>
         <div style={{display:"grid",gridTemplateColumns:"1fr 1fr 1fr",borderTop:"2px solid rgba(212,160,23,0.3)",marginTop:8}}>
@@ -542,17 +542,17 @@ function SimPage({goHome}){
       <div style={{padding:"24px 16px",borderRadius:16,textAlign:"center",border:"2px solid",borderColor:hErr===0?"#16a34a":"#d97706",background:hErr===0?"rgba(20,83,45,0.15)":"rgba(113,63,18,0.15)"}}>
         <h3 style={{fontSize:18,fontWeight:700,marginTop:6}}>{hErr===0?"Correct":"Complete"}</h3>
         {hErr>0&&<p style={{color:"#fbbf24",marginTop:3,fontSize:13}}>{hErr+" error"+(hErr>1?"s":"")}</p>}
-        <div style={{marginTop:16,padding:16,background:"rgba(0,0,0,0.2)",borderRadius:12}}>
-          <div style={{display:"flex",justifyContent:"space-around",marginBottom:12}}>
-            <div style={{display:"flex",flexDirection:"column",alignItems:"center",gap:4}}>
-              <div style={{fontSize:11,textTransform:"uppercase",letterSpacing:2,color:"#60a5fa",fontWeight:700}}>Player</div>
-              <div style={{display:"flex",gap:4}}>{pC.map((c,i)=><Card key={i} rank={c.rank} suit={c.suit} size="sm"/>)}{pTh&&<div style={{marginLeft:4,borderLeft:"2px solid rgba(255,255,255,0.2)",paddingLeft:4}}><Card rank={pTh.rank} suit={pTh.suit} size="sm"/></div>}</div>
-              <div style={{fontSize:18,fontWeight:800,color:"#60a5fa"}}>{fp}</div>
+        <div style={{marginTop:16,padding:12,background:"rgba(0,0,0,0.2)",borderRadius:12}}>
+          <div style={{display:"flex",justifyContent:"space-around",marginBottom:8}}>
+            <div style={{display:"flex",flexDirection:"column",alignItems:"center",gap:3,minWidth:0,flex:1}}>
+              <div style={{fontSize:10,textTransform:"uppercase",letterSpacing:2,color:"#60a5fa",fontWeight:700}}>Player</div>
+              <div style={{display:"flex",gap:2,flexWrap:"wrap",justifyContent:"center"}}>{pC.map((c,i)=><Card key={i} rank={c.rank} suit={c.suit} size="sm"/>)}{pTh&&<div style={{marginLeft:3,borderLeft:"2px solid rgba(255,255,255,0.2)",paddingLeft:3}}><Card rank={pTh.rank} suit={pTh.suit} size="sm"/></div>}</div>
+              <div style={{fontSize:16,fontWeight:800,color:"#60a5fa"}}>{fp}</div>
             </div>
-            <div style={{display:"flex",flexDirection:"column",alignItems:"center",gap:4}}>
-              <div style={{fontSize:11,textTransform:"uppercase",letterSpacing:2,color:"#e88a8a",fontWeight:700}}>Banker</div>
-              <div style={{display:"flex",gap:4}}>{bC.map((c,i)=><Card key={i} rank={c.rank} suit={c.suit} size="sm"/>)}{bTh&&<div style={{marginLeft:4,borderLeft:"2px solid rgba(255,255,255,0.2)",paddingLeft:4}}><Card rank={bTh.rank} suit={bTh.suit} size="sm"/></div>}</div>
-              <div style={{fontSize:18,fontWeight:800,color:"#e88a8a"}}>{fb2}</div>
+            <div style={{display:"flex",flexDirection:"column",alignItems:"center",gap:3,minWidth:0,flex:1}}>
+              <div style={{fontSize:10,textTransform:"uppercase",letterSpacing:2,color:"#e88a8a",fontWeight:700}}>Banker</div>
+              <div style={{display:"flex",gap:2,flexWrap:"wrap",justifyContent:"center"}}>{bC.map((c,i)=><Card key={i} rank={c.rank} suit={c.suit} size="sm"/>)}{bTh&&<div style={{marginLeft:3,borderLeft:"2px solid rgba(255,255,255,0.2)",paddingLeft:3}}><Card rank={bTh.rank} suit={bTh.suit} size="sm"/></div>}</div>
+              <div style={{fontSize:16,fontWeight:800,color:"#e88a8a"}}>{fb2}</div>
             </div>
           </div>
         </div>
@@ -619,7 +619,7 @@ function SimPage({goHome}){
 /* APP */
 export default function App(){
   const[view,setV]=useState("home");
-  if(view==="home")return <div style={{display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"flex-start",minHeight:"100vh",padding:"40px 20px 20px",background:"#0f172a",color:"#fff",fontFamily:"-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif"}}>
+  if(view==="home")return <div style={{display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"flex-start",minHeight:"100vh",padding:"60px 20px 20px",background:"#0f172a",color:"#fff",fontFamily:"-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif"}}>
     <div style={{textAlign:"center",marginBottom:40}}>
       <h1 style={{fontSize:32,fontWeight:800,color:"#fff",letterSpacing:-1}}>Baccarat Dealer</h1>
       <h1 style={{fontSize:32,fontWeight:800,background:"linear-gradient(90deg,#60a5fa,#e88a8a)",WebkitBackgroundClip:"text",WebkitTextFillColor:"transparent",marginTop:2,paddingBottom:4}}>Training App</h1>
